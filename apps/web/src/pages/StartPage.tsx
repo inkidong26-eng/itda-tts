@@ -1,3 +1,4 @@
+import { BRAND, josa } from "../brand";
 import { useEffect, useState } from "react";
 import { warmup } from "../api/client";
 import { Character } from "../components/Character";
@@ -50,8 +51,8 @@ export function StartPage({ onStart }: { onStart: () => void }) {
       <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
         <Character pose="wave" who="both" height={150} bob />
         {/* 다리 로고 안에 ITDA 글자가 들어 있다 */}
-        <img src="/logo.png" alt="ITDA" width={720} height={199} className="h-auto w-80 max-w-[85vw]" />
-        <p className="text-2xl font-bold text-brand-dark">잇다</p>
+        <img src={BRAND.logo} alt={BRAND.en} width={720} height={199} className="h-auto w-80 max-w-[85vw]" />
+        <p className="text-2xl font-bold text-brand-dark">{BRAND.ko}</p>
         <p className="text-xl font-semibold">소리가 없어도, 우리는 이어집니다.</p>
         <p className="text-muted">이 앱은 글을 목소리로 바꿔 상대에게 들려줘요. 상대방은 설치가 필요 없어요.</p>
       </div>

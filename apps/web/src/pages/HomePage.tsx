@@ -1,3 +1,4 @@
+import { BRAND, josa } from "../brand";
 import { speak } from "../api/client";
 import { player, unlockAudio } from "../audio/player";
 import { Button, Screen } from "../components/ui";
@@ -27,14 +28,14 @@ export function HomePage({ session, onSoon }: { session: Session; onSoon: (what:
   return (
     <Screen help={HELP.home}>
       <header className="-mt-2 flex items-center gap-2 pr-12">
-        <img src="/logo.png" alt="ITDA" width={720} height={199} className="h-auto w-24" />
+        <img src={BRAND.logo} alt={BRAND.en} width={720} height={199} className="h-auto w-24" />
         <span className="ml-auto truncate rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-brand-dark">
           ● {session.name}님 · {session.voiceName}
         </span>
       </header>
 
       <section className="rounded-3xl bg-white p-4 shadow-sm">
-        <p className="text-sm font-semibold text-brand-dark">장벽 없는 대화 ITDA</p>
+        <p className="text-sm font-semibold text-brand-dark">장벽 없는 대화 {BRAND.say}</p>
         <p className="mt-1 text-2xl font-bold">{session.name}님, 반가워요</p>
         <div className="mt-3 flex items-center gap-3 rounded-2xl bg-slate-50 p-3">
           <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-dark text-xl text-white">🔊</span>

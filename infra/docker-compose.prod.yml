@@ -24,7 +24,10 @@ services:
     build:
       context: ..
       dockerfile: infra/web.Dockerfile
+      args:
+        BRAND: ${BRAND:-itda}
     environment:
+      # 주소 여러 개는 쉼표로 (예: "itda.gyeot.ai.kr, dueum.gyeot.ai.kr"). infra/.env 에 적는다
       SITE_ADDRESS: ${SITE_ADDRESS:-itda.gyeot.ai.kr}
     ports:
       - "80:80"
