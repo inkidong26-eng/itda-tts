@@ -1,5 +1,5 @@
 // 잇다 이야기 (11 문서 1절, docs/ui/잇다_이야기.md). 개발 동기와 철학.
-import { BRAND, josa } from "../brand";
+import { BRAND, josa, sayWith } from "../brand";
 import { Character } from "../components/Character";
 import { Button, Screen } from "../components/ui";
 
@@ -7,9 +7,9 @@ export function AboutPage({ onBack }: { onBack: () => void }) {
   return (
     <Screen white footer={<Button variant="secondary" onClick={onBack}>← 설정으로</Button>}>
       <div className="flex flex-col gap-5">
-        <img src={BRAND.logo} alt={BRAND.en} width={720} height={199} className="mx-auto h-auto w-56" />
+        <img src={BRAND.logo} alt={BRAND.en} width={BRAND.logoW} height={BRAND.logoH} className="mx-auto h-auto w-56" />
         <Character pose="love" height={150} />
-        <p className="text-center text-base font-semibold text-muted">{josa(BRAND.say, "은/는")} 이렇게 시작되었습니다.</p>
+        <p className="text-center text-base font-semibold text-muted">{sayWith("은/는")} 이렇게 시작되었습니다.</p>
         <p className="text-center text-2xl font-bold leading-snug text-brand-dark">"소리가 없어도, 이어집니다."</p>
         <p className="text-lg leading-relaxed">
           먼저 말을 걸기 어려운 불편을 덜고, 실시간으로 통화할 수 있고, 은행 창구나 관공서 같은 일상의 일도 혼자 해내기를 소원했습니다.

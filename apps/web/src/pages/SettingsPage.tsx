@@ -1,5 +1,5 @@
 // S9 설정 (11 문서 3절): 글자 크기 5 · 글씨체 7 · 글자색 7 · 알림 · 대화 기록 · 잇다 이야기 · 계정 관리(깊은 곳)
-import { BRAND, josa } from "../brand";
+import { BRAND } from "../brand";
 import { useEffect, useState } from "react";
 import { getMe, type Me } from "../api/client";
 import { Button, Card, Notice, Screen } from "../components/ui";

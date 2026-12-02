@@ -1,4 +1,4 @@
-import { BRAND, josa } from "../brand";
+import { BRAND, sayWith } from "../brand";
 // 화면마다 (?) 사용 설명서 (11 문서 2절). 화면에서 줄인 설명은 여기로 옮긴다. 짧은 문장, 한 줄에 한 가지.
 
 export type Help = { title: string; items: string[] };
@@ -49,7 +49,7 @@ export const HELP = {
     title: "전화로 대화",
     items: [
       "링크로 전화 걸기: 상대는 링크만 누르면 돼요. 설치·가입이 필요 없어요. 상대 말도 글자로 와요.",
-      `일반 전화 중에 쓰기: 평소 전화에 스피커폰을 켜고 ${josa(BRAND.say, "으로/로")} 글을 쓰면 상대에게 들려요. 상대 말 자막은 안 나와요.`,
+      `일반 전화 중에 쓰기: 평소 전화에 스피커폰을 켜고 ${sayWith("으로/로")} 글을 쓰면 상대에게 들려요. 상대 말 자막은 안 나와요.`,
     ],
   },
   callTalk: {
@@ -79,7 +79,7 @@ export const HELP = {
   receive: {
     title: `${BRAND.say} 대화`,
     items: [
-      `상대방은 글로 말하고, ${josa(BRAND.say, "이/가")} 목소리로 읽어 드려요.`,
+      `상대방은 글로 말하고, ${sayWith("이/가")} 목소리로 읽어 드려요.`,
       "평소처럼 말씀하시면 글자로 바뀌어 상대방 화면에 보여요. 글로 답해도 돼요.",
       "설치나 가입은 필요 없어요.",
     ],
