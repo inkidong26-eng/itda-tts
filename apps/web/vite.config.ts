@@ -14,7 +14,7 @@ function brandHtml(brand: string | undefined): Plugin {
     ['name="apple-mobile-web-app-title" content="잇다"', 'name="apple-mobile-web-app-title" content="곁잇다"'],
     ['property="og:site_name" content="ITDA 잇다"', 'property="og:site_name" content="곁잇다 GYEOT ITDA"'],
     ['property="og:title" content="ITDA 잇다"', 'property="og:title" content="곁잇다 GYEOT ITDA"'],
-    ['content="https://itda.gyeot.ai.kr/og-image.png?v=3"', 'content="https://itda.gyeot.ai.kr/brand/gyeot/og-image.png?v=1"'],
+    ['content="https://itda.gyeot.ai.kr/og-image.png?v=3"', 'content="https://itda.gyeot.ai.kr/brand/gyeot/og-image.png?v=2"'],
   ];
   return {
     name: "brand-html",

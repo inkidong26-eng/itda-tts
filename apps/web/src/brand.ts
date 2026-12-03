@@ -17,7 +17,7 @@ export type Brand = {
 
 const BRANDS: Record<Brand["key"], Brand> = {
   itda: { key: "itda", en: "ITDA", ko: "잇다", say: "ITDA", logo: "/logo.png", logoW: 720, logoH: 199 },
-  gyeot: { key: "gyeot", en: "GYEOT ITDA", ko: "곁잇다", say: "곁잇다", logo: "/brand/gyeot/logo.png", logoW: 720, logoH: 184, icon: "/brand/gyeot/icon-192.png", flowName: true },
+  gyeot: { key: "gyeot", en: "GYEOT ITDA", ko: "곁잇다", say: "곁잇다", logo: "/brand/gyeot/logo.png", logoW: 1074, logoH: 438, icon: "/brand/gyeot/icon-192.png", flowName: true },
 };
 
 export function pickBrand(value: string | undefined): Brand {

@@ -93,16 +93,16 @@ body {
 .itda-bob { animation: itda-bob 3s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .itda-bob { animation: none; } }
 
-/* 곁잇다 이름 글자: 곁(갈색)이 잇다(파랑)로 이어지는 한몸. 그라데이션이 안 되는 폰은 갈색 단색 */
-.brand-flow { color: #a04e34; }
+/* 곁잇다 이름 글자: 곁(주황)이 잇다(파랑)로 이어지는 한몸 — 12/3 새 마크 색. 그라데이션이 안 되는 폰은 주황 단색 */
+.brand-flow { color: #c2611f; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .brand-flow {
-    background-image: linear-gradient(90deg, #a04e34 0%, #a04e34 22%, #027cad 78%, #027cad 100%);
+    background-image: linear-gradient(90deg, #c2611f 0%, #c2611f 22%, #2f6aa3 78%, #2f6aa3 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   :root[data-dark] .brand-flow {
-    background-image: linear-gradient(90deg, #d68b6c 0%, #d68b6c 22%, #4db8e8 78%, #4db8e8 100%);
+    background-image: linear-gradient(90deg, #f0a46c 0%, #f0a46c 22%, #8ab8e6 78%, #8ab8e6 100%);
   }
 }
