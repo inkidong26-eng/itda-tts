@@ -96,3 +96,10 @@ brand.ts
 - GPU 영향 없음: GPU는 Vultr API 서버하고만 통신(TTS_ENDPOINTS + TTS_KEY), 화면 주소와 무관.
 - 새 주소 추가 때 바꿀 서버 설정: SITE_ADDRESS(주소 추가), ALLOWED_ORIGIN(새 주소 추가), WEB_BASE(통화 링크 주소 — 새 주소로).
 - 남은 결정: 새 도메인 이름, 최종 로고 파일(초록 유지 여부), 버튼 색(청록 유지/로고 파랑).
+
+## 8. 바뀐 결정 (2026-12-03) — 두음 철회, 곁잇다
+- 이름: **곁잇다 / GYEOT ITDA** (영문은 띄어 씀 — 붙이면 gyeo-tit-da 로 읽힘). 문장 속 이름은 한글 "곁잇다"(곁잇다로·곁잇다가).
+- 주소: 지금 그대로 itda.gyeot.ai.kr (곁.잇다) — 새 주소·인증서 필요 없음, 기존 사용자 그대로.
+- 두음 파일(public/brand/dueum) 삭제, 스위치 값 dueum → gyeot. 로고·아이콘은 사용자 원본(곁/잇다 아이콘, 곁/잇다 배너) 그대로 크기만 맞춤.
+- 서버 전환(반영 때): infra/.env BRAND=gyeot, SITE_ADDRESS 에서 dueum 빼기, api .env ALLOWED_ORIGIN 에서 dueum 빼기, WEB_BASE 는 itda 그대로. 되돌리기 BRAND=itda.
+- 호스팅케이알 dueum A 레코드는 서버에서 뺀 뒤 지워도 됨.

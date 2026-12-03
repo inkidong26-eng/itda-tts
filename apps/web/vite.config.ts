@@ -2,25 +2,25 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-// 이름 스위치 (src/brand.ts 와 짝): VITE_BRAND=dueum 일 때만 index.html 의 탭 제목·홈 화면 이름·아이콘·링크 미리보기를 두음 것으로.
+// 이름 스위치 (src/brand.ts 와 짝): VITE_BRAND=gyeot 일 때만 index.html 의 탭 제목·홈 화면 이름·아이콘·링크 미리보기를 곁잇다 것으로.
+// 주소는 그대로 itda.gyeot.ai.kr (곁.잇다) — 새 주소 없음.
 // 잇다(기본)일 때는 index.html 을 한 글자도 바꾸지 않는다. 하나라도 못 찾으면 빌드를 멈춘다(반쯤 바뀐 화면 방지).
 function brandHtml(brand: string | undefined): Plugin {
-  const DUEUM: [string, string][] = [
-    ["<title>ITDA 잇다</title>", "<title>DUEUM 두음</title>"],
-    ['href="/favicon.png"', 'href="/brand/dueum/favicon.png"'],
-    ['href="/apple-touch-icon.png"', 'href="/brand/dueum/apple-touch-icon.png"'],
-    ['href="/manifest.webmanifest"', 'href="/brand/dueum/manifest.webmanifest"'],
-    ['name="apple-mobile-web-app-title" content="잇다"', 'name="apple-mobile-web-app-title" content="DUEUM"'],
-    ['property="og:site_name" content="ITDA 잇다"', 'property="og:site_name" content="DUEUM 두음"'],
-    ['property="og:title" content="ITDA 잇다"', 'property="og:title" content="DUEUM 두음"'],
-    ['content="https://itda.gyeot.ai.kr/"', 'content="https://dueum.gyeot.ai.kr/"'],
-    ['content="https://itda.gyeot.ai.kr/og-image.png?v=3"', 'content="https://dueum.gyeot.ai.kr/brand/dueum/og-image.png?v=1"'],
+  const GYEOT: [string, string][] = [
+    ["<title>ITDA 잇다</title>", "<title>곁잇다 GYEOT ITDA</title>"],
+    ['href="/favicon.png"', 'href="/brand/gyeot/favicon.png"'],
+    ['href="/apple-touch-icon.png"', 'href="/brand/gyeot/apple-touch-icon.png"'],
+    ['href="/manifest.webmanifest"', 'href="/brand/gyeot/manifest.webmanifest"'],
+    ['name="apple-mobile-web-app-title" content="잇다"', 'name="apple-mobile-web-app-title" content="곁잇다"'],
+    ['property="og:site_name" content="ITDA 잇다"', 'property="og:site_name" content="곁잇다 GYEOT ITDA"'],
+    ['property="og:title" content="ITDA 잇다"', 'property="og:title" content="곁잇다 GYEOT ITDA"'],
+    ['content="https://itda.gyeot.ai.kr/og-image.png?v=3"', 'content="https://itda.gyeot.ai.kr/brand/gyeot/og-image.png?v=1"'],
   ];
   return {
     name: "brand-html",
     transformIndexHtml(html) {
-      if (brand !== "dueum") return html;
-      for (const [from, to] of DUEUM) {
+      if (brand !== "gyeot") return html;
+      for (const [from, to] of GYEOT) {
         if (html.split(from).length !== 2) throw new Error(`brand-html: index.html 에서 찾지 못함: ${from}`);
         html = html.replace(from, to);
       }

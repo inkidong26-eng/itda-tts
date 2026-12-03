@@ -1,13 +1,13 @@
-// 이름 스위치 (docs/이름변경_설계_DUEUM.md). 화면에 보이는 앱 이름·로고는 여기서만 읽는다.
-// 웹 빌드 때 VITE_BRAND=dueum 이면 두음, 그 외(비어 있음 포함)는 언제나 잇다 — 되돌리기는 값만 바꿔 다시 빌드.
+// 이름 스위치 (docs/이름변경_설계_DUEUM.md — 12/3 곁잇다로 바뀜). 화면에 보이는 앱 이름·로고는 여기서만 읽는다.
+// 웹 빌드 때 VITE_BRAND=gyeot 이면 곁잇다, 그 외(비어 있음 포함)는 언제나 잇다 — 되돌리기는 값만 바꿔 다시 빌드.
 // 탭 제목·홈 화면 이름·아이콘·링크 미리보기는 vite.config.ts 의 brandHtml 이 같은 값으로 바꾼다.
 // 속 이름(폰 저장 이름 itda.session·대화 기록 "itda"·서버 폴더 등)은 여기와 상관없이 영원히 그대로 둔다.
 
 export type Brand = {
-  key: "itda" | "dueum";
-  en: string;    // 영문 이름 (예: ITDA)
+  key: "itda" | "gyeot";
+  en: string;    // 영문 이름 (예: ITDA, GYEOT ITDA)
   ko: string;    // 한글 이름 (예: 잇다) — 조사는 이 읽는 소리에 맞춘다
-  say: string;   // 문장 속에서 부르는 이름 ("ITDA로 글을 쓰면", "DUEUM으로 글을 쓰면")
+  say: string;   // 문장 속에서 부르는 이름 ("ITDA로 글을 쓰면", "곁잇다로 글을 쓰면")
   logo: string;  // 가로 로고 그림 주소
   logoW: number;
   logoH: number;
@@ -15,18 +15,18 @@ export type Brand = {
 
 const BRANDS: Record<Brand["key"], Brand> = {
   itda: { key: "itda", en: "ITDA", ko: "잇다", say: "ITDA", logo: "/logo.png", logoW: 720, logoH: 199 },
-  dueum: { key: "dueum", en: "DUEUM", ko: "두음", say: "DUEUM", logo: "/brand/dueum/logo.png", logoW: 720, logoH: 255 },
+  gyeot: { key: "gyeot", en: "GYEOT ITDA", ko: "곁잇다", say: "곁잇다", logo: "/brand/gyeot/logo.png", logoW: 720, logoH: 184 },
 };
 
 export function pickBrand(value: string | undefined): Brand {
-  return value === "dueum" ? BRANDS.dueum : BRANDS.itda;
+  return value === "gyeot" ? BRANDS.gyeot : BRANDS.itda;
 }
 
 export const BRAND: Brand = pickBrand(import.meta.env.VITE_BRAND);
 
 type Pair = "이/가" | "은/는" | "을/를" | "으로/로";
 
-/** 이름 뒤 조사를 받침에 맞춘다: josa("두음", "으로/로") → "두음으로", josa("잇다", "은/는") → "잇다는" */
+/** 이름 뒤 조사를 받침에 맞춘다: josa("곁잇다", "으로/로") → "곁잇다로", josa("잇다", "은/는") → "잇다는" */
 export function josa(word: string, pair: Pair): string {
   const [withBatchim, without] = pair.split("/");
   const code = word.charCodeAt(word.length - 1) - 0xac00;
@@ -37,7 +37,7 @@ export function josa(word: string, pair: Pair): string {
   return word + withBatchim;
 }
 
-/** 문장 속 이름 + 조사. 영문 이름이라도 한글로 읽는 소리에 맞춘다: ITDA로(잇다로) · DUEUM으로(두음으로) */
+/** 문장 속 이름 + 조사. 영문 이름이라도 한글로 읽는 소리에 맞춘다: ITDA로(잇다로) · 곁잇다로 */
 export function nameWith(b: Brand, pair: Pair): string {
   return b.say + josa(b.ko, pair).slice(b.ko.length);
 }
