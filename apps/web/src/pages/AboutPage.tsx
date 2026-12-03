@@ -1,4 +1,5 @@
 // 잇다 이야기 (11 문서 1절, docs/ui/잇다_이야기.md). 개발 동기와 철학.
+import { BrandName } from "../components/BrandName";
 import { BRAND, josa, sayWith } from "../brand";
 import { Character } from "../components/Character";
 import { Button, Screen } from "../components/ui";
@@ -8,6 +9,7 @@ export function AboutPage({ onBack }: { onBack: () => void }) {
     <Screen white footer={<Button variant="secondary" onClick={onBack}>← 설정으로</Button>}>
       <div className="flex flex-col gap-5">
         <img src={BRAND.logo} alt={BRAND.en} width={BRAND.logoW} height={BRAND.logoH} className="mx-auto h-auto w-56" />
+        {BRAND.flowName && <p className="-mt-3 text-center text-3xl font-extrabold"><BrandName /></p>}
         <Character pose="love" height={150} />
         <p className="text-center text-base font-semibold text-muted">{sayWith("은/는")} 이렇게 시작되었습니다.</p>
         <p className="text-center text-2xl font-bold leading-snug text-brand-dark">"소리가 없어도, 이어집니다."</p>

@@ -11,11 +11,13 @@ export type Brand = {
   logo: string;  // 가로 로고 그림 주소
   logoW: number;
   logoH: number;
+  icon?: string; // 동그란 아이콘 — 있으면 홈 왼쪽 위에 아이콘 + 이름 글자로 보인다 (작은 배너는 흐려서)
+  flowName?: boolean; // 이름 글자를 갈색→파랑으로 이어지게 (곁잇다 한몸) — index.css .brand-flow
 };
 
 const BRANDS: Record<Brand["key"], Brand> = {
   itda: { key: "itda", en: "ITDA", ko: "잇다", say: "ITDA", logo: "/logo.png", logoW: 720, logoH: 199 },
-  gyeot: { key: "gyeot", en: "GYEOT ITDA", ko: "곁잇다", say: "곁잇다", logo: "/brand/gyeot/logo.png", logoW: 720, logoH: 184 },
+  gyeot: { key: "gyeot", en: "GYEOT ITDA", ko: "곁잇다", say: "곁잇다", logo: "/brand/gyeot/logo.png", logoW: 720, logoH: 184, icon: "/brand/gyeot/icon-192.png", flowName: true },
 };
 
 export function pickBrand(value: string | undefined): Brand {

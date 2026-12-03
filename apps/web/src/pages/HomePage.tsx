@@ -1,3 +1,4 @@
+import { BrandName } from "../components/BrandName";
 import { BRAND } from "../brand";
 import { speak } from "../api/client";
 import { player, unlockAudio } from "../audio/player";
@@ -28,7 +29,14 @@ export function HomePage({ session, onSoon }: { session: Session; onSoon: (what:
   return (
     <Screen help={HELP.home}>
       <header className="-mt-2 flex items-center gap-2 pr-12">
-        <img src={BRAND.logo} alt={BRAND.en} width={BRAND.logoW} height={BRAND.logoH} className="h-auto w-24" />
+        {BRAND.icon ? (
+          <span className="flex shrink-0 items-center gap-1.5">
+            <img src={BRAND.icon} alt="" width={36} height={36} className="h-9 w-9" />
+            <BrandName className="text-xl font-extrabold" />
+          </span>
+        ) : (
+          <img src={BRAND.logo} alt={BRAND.en} width={BRAND.logoW} height={BRAND.logoH} className="h-auto w-24" />
+        )}
         <span className="ml-auto truncate rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-brand-dark">
           ● {session.name}님 · {session.voiceName}
         </span>
