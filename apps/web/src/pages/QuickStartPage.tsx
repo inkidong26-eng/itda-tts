@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ApiError, chooseVoice, listVoices, signup, warmup } from "../api/client";
+import { BRAND, josa } from "../brand";
 import { unlockAudio } from "../audio/player";
 import { Character } from "../components/Character";
 import { Notice, Screen } from "../components/ui";
@@ -46,7 +47,7 @@ export function QuickStartPage({ onReady }: { onReady: (session: Session) => voi
     <Screen white>
       <div className="flex flex-1 flex-col items-center justify-center gap-5 text-center">
         <Character pose="wave" who="both" height={130} />
-        <img src="/logo.png" alt="ITDA 잇다" width={720} height={199} className="h-auto w-56 max-w-[70vw]" />
+        <img src={BRAND.logo} alt={BRAND.en} width={BRAND.logoW} height={BRAND.logoH} className="h-auto w-56 max-w-[70vw]" />
         <div>
           <p className="text-2xl font-bold">글로 쓰면, 목소리로 말해 드려요</p>
           <p className="mt-1 text-muted">설치 없이 바로 창구 직원과 대화할 수 있어요</p>
@@ -61,7 +62,7 @@ export function QuickStartPage({ onReady }: { onReady: (session: Session) => voi
         {error && <Notice kind="error">{error}</Notice>}
         <p className="break-keep text-sm text-muted">
           이름 등 개인정보는 묻지 않아요. 대화 내용은 저장하지 않아요.<br />
-          이미 잇다를 쓰고 계시면 홈 화면의 잇다 앱을 열어 주세요.
+          이미 {josa(BRAND.ko, "을/를")} 쓰고 계시면 홈 화면의 {BRAND.ko} 앱을 열어 주세요.
         </p>
       </div>
     </Screen>
