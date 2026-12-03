@@ -1,4 +1,5 @@
 // S7 전화로 대화 — 링크 방식 (02 문서). 링크 만들기 → QR·공유 → 기다리기 → 연결됨 → 대화.
+import { BRAND, sayWith } from "../brand";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { prefetch } from "../api/client";
 import { useDeafCall } from "../call/useDeafCall";
@@ -52,7 +53,7 @@ export function CallPage({ session, view, onHome, onSpeaker }: {
     if (!call.info) return;
     try {
       if (navigator.share) {
-        await navigator.share({ title: "ITDA 잇다", text: `${session.name}님이 ITDA로 대화를 요청했어요`, url: call.info.joinUrl });
+        await navigator.share({ title: `${BRAND.en} ${BRAND.ko}`, text: `${session.name}님이 ${sayWith("으로/로")} 대화를 요청했어요`, url: call.info.joinUrl });
         return;
       }
     } catch { /* 취소하거나 지원 안 함 → 복사로 */ }

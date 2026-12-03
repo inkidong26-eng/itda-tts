@@ -1,6 +1,7 @@
 // S8 받는 화면 (청인, 가입·설치 없음 — 규칙 6). 02 문서 S8, 06 문서 2절.
 // 농인 글 → 이 폰에서 음성 자동 재생 + 큰 글씨 + 감정 아이콘. 실제 재생 상태(시작·크기·끝)를 농인 폰으로 보낸다.
 // 내 말 → 자막(브라우저 음성 인식). 우리 음성이 나오는 동안은 인식을 멈춘다. 마이크가 안 되면 글로 답하기.
+import { BRAND, sayWith } from "../brand";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ApiError, getCall } from "../api/client";
 import { player, unlockAudio } from "../audio/player";
@@ -120,7 +121,7 @@ export function ReceivePage({ callId }: { callId: string }) {
         <Character pose="sorry" who="both" height={130} />
         <p className="text-lg">이 링크로 다른 분이 먼저 들어와 있어요.</p>
         <Card className="flex flex-col gap-3">
-          <p className="text-lg"><b>링크를 보낸 본인이라면</b><br />이 창을 닫고, 링크를 만든 <b>ITDA 통화 화면</b>으로 돌아가세요. 그 화면에서 대화하면 돼요.</p>
+          <p className="text-lg"><b>링크를 보낸 본인이라면</b><br />이 창을 닫고, 링크를 만든 <b>{BRAND.say} 통화 화면</b>으로 돌아가세요. 그 화면에서 대화하면 돼요.</p>
           <p className="text-lg"><b>링크를 받은 분이라면</b><br />보낸 분께 <b>새 링크</b>를 부탁해 주세요.</p>
         </Card>
       </Screen>
@@ -145,7 +146,7 @@ export function ReceivePage({ callId }: { callId: string }) {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 bg-slate-50 px-4 py-4">
         <div className="flex items-center justify-between">
-          <img src="/logo.png" alt="ITDA" width={720} height={199} className="h-auto w-32" />
+          <img src={BRAND.logo} alt={BRAND.en} width={BRAND.logoW} height={BRAND.logoH} className="h-auto w-32" />
           <HelpButton help={HELP.receive} />
         </div>
 
@@ -154,7 +155,7 @@ export function ReceivePage({ callId }: { callId: string }) {
         <section className="flex flex-col gap-2 rounded-3xl bg-white px-5 py-6 text-center shadow-sm">
           <h1 className="text-2xl font-bold leading-snug">{deafName}님이 대화를 요청했어요</h1>
           <p className="text-lg leading-relaxed">
-            {deafName}님은 <b className="text-navy">글로 말하고</b>,<br />ITDA가 <b className="text-brand-dark">목소리로 들려드려요</b>.
+            {deafName}님은 <b className="text-navy">글로 말하고</b>,<br />{sayWith("이/가")} <b className="text-brand-dark">목소리로 들려드려요</b>.
           </p>
         </section>
 

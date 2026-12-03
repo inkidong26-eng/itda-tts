@@ -1,4 +1,5 @@
 // S9 설정 (11 문서 3절): 글자 크기 5 · 글씨체 7 · 글자색 7 · 알림 · 대화 기록 · 잇다 이야기 · 계정 관리(깊은 곳)
+import { BRAND } from "../brand";
 import { useEffect, useState } from "react";
 import { getMe, type Me } from "../api/client";
 import { Button, Card, Notice, Screen } from "../components/ui";
@@ -124,7 +125,7 @@ export function SettingsPage({ view, onView, onHome, onAbout, onRestart, session
 
       {session && <VoiceCard me={me} voiceName={session.voiceName} ask={voiceAsk} onAsk={setVoiceAsk} onGo={onVoice} />}
 
-      <Button variant="secondary" onClick={onAbout}>🌉 잇다 이야기</Button>
+      <Button variant="secondary" onClick={onAbout}>🌉 {BRAND.ko} 이야기</Button>
 
       {/* 계정 관리: 일부러 접어 두어 잘 보이지 않게 (11 문서 3절) */}
       <details className="rounded-2xl px-1 text-muted">
